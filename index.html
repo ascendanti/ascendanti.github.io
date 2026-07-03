@@ -9,6 +9,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* home — the asymmetry figure (self-contained, theme-aware, zero-dependency) */
+  .fig-asym { margin: 46px 0 4px; }
+  .fig-asym svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .fig-asym .box  { fill: var(--paper-2); stroke: var(--rule); stroke-width: 1.5; }
+  .fig-asym .node { fill: none; stroke: var(--mute); stroke-width: 1.3; }
+  .fig-asym .core { fill: var(--accent); }
+  .fig-asym .flow { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; }
+  .fig-asym .head { fill: var(--ink-soft); }
+  .fig-asym .wall { stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+  .fig-asym .x    { stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
+  .fig-asym .lbl  { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; fill: var(--mute); }
+  .fig-asym .lbl.title { fill: var(--ink); letter-spacing: 0.22em; font-size: 12px; }
+  .fig-asym .lbl.warn  { fill: var(--accent); }
+  .fig-asym figcaption { text-align: center; font-style: italic; color: var(--mute); font-size: 0.95em; margin-top: 14px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fig-asym .flow.in { stroke-dasharray: 5 6; animation: asymflow 2.6s linear infinite; }
+    @keyframes asymflow { to { stroke-dashoffset: -11; } }
+  }
+</style>
 </head>
 <body>
 <div class="frame">
@@ -37,6 +57,39 @@
       <span>Notebook</span><span>Vol. I</span><span>2026</span>
     </div>
   </div>
+
+  <figure class="fig-asym" role="img" aria-label="Sovereign reads the public world, but the operator's interior has no path out.">
+    <svg viewBox="0 0 780 210" xmlns="http://www.w3.org/2000/svg">
+      <!-- the public world -->
+      <circle class="node" cx="56" cy="66" r="5"/>
+      <circle class="node" cx="104" cy="52" r="5"/>
+      <circle class="node" cx="72" cy="104" r="5"/>
+      <circle class="node" cx="120" cy="98" r="5"/>
+      <circle class="node" cx="84" cy="146" r="5"/>
+      <text class="lbl" x="86" y="188" text-anchor="middle">the public world</text>
+      <!-- inbound: reads (allowed, flowing) -->
+      <line class="flow in" x1="156" y1="102" x2="286" y2="102"/>
+      <path class="head" d="M286 102 l-10 -4.5 v9 z"/>
+      <text class="lbl" x="220" y="90" text-anchor="middle">reads</text>
+      <!-- the house -->
+      <rect class="box" x="306" y="42" width="198" height="122" rx="6"/>
+      <text class="lbl title" x="405" y="70" text-anchor="middle">SOVEREIGN</text>
+      <circle class="core" cx="360" cy="98" r="4"/>
+      <circle class="core" cx="405" cy="110" r="4"/>
+      <circle class="core" cx="450" cy="96" r="4"/>
+      <circle class="core" cx="382" cy="128" r="4"/>
+      <circle class="core" cx="430" cy="128" r="4"/>
+      <text class="lbl" x="405" y="152" text-anchor="middle">your world · beliefs · life</text>
+      <!-- outbound: blocked by the wall -->
+      <line class="flow" x1="504" y1="102" x2="572" y2="102"/>
+      <line class="wall" x1="582" y1="68" x2="582" y2="136"/>
+      <line class="x" x1="596" y1="93" x2="616" y2="113"/>
+      <line class="x" x1="616" y1="93" x2="596" y2="113"/>
+      <text class="lbl warn" x="640" y="98" text-anchor="start">no path out —</text>
+      <text class="lbl warn" x="640" y="115" text-anchor="start">your interior stays</text>
+    </svg>
+    <figcaption>Reads the world. Cannot leak you.</figcaption>
+  </figure>
 
   <section>
     <div class="section-head">
