@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alignment Is a Category Problem — Sovereign</title>
+<meta name="description" content="The alignment field states its problem in the vocabulary of goals. But goals presuppose categories, and the field's hardest failures read as category exploits. An essay asking what category-first alignment research would look like, from the lab's strategic-categories program.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="frame">
+
+  <div class="parent">
+    <span><a href="https://atlasfirm.ca">Atlas Firm</a> · <a href="../index.html">Atlas Labs</a></span>
+    <span>Essays · 2026</span>
+  </div>
+
+  <nav class="primary">
+    <a href="../index.html">Index</a>
+    <a href="../sovereign.html">The System</a>
+    <a href="../ethos.html">Ethos</a>
+    <a href="../research.html">Research</a>
+    <a href="index.html">Essays</a>
+    <a href="../reflections.html">Reflections</a>
+    <a href="../chronicle.html">Chronicle</a>
+    <a href="../address.html">Address</a>
+    <a href="../archive/plato/">Archive</a>
+  </nav>
+
+  <div class="page-head">
+    <div class="kicker">A question from the frontier program</div>
+    <h1>Alignment Is a Category Problem</h1>
+    <p class="standfirst">The alignment field states its problem in the vocabulary of goals: specify what we intend, train toward it, verify what we got. Yet every goal is written in categories, and the failures the field wrestles with keep occurring one layer down, where the world is classified before anything is optimized. This essay asks what alignment research would look like if it started there. It is a question we find generative, not a result we claim.</p>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ I</span>
+      <h2>The problem, as the field states it</h2>
+    </div>
+    <p class="lede">State the alignment problem the way the field states it and the vocabulary is unmistakably teleological. There is an intended goal; the work is to specify it faithfully, to train a system that actually pursues it, and to verify afterward that the pursuit matches the intent. The canonical decomposition keeps the same grammar: outer alignment asks whether the specified objective captures what we meant; inner alignment asks whether the trained system optimizes the objective we specified or some correlate it found cheaper. The founding documents, from <a href="https://arxiv.org/abs/1606.06565">Concrete Problems in AI Safety</a> to <a href="https://arxiv.org/abs/1906.01820">Risks from Learned Optimization</a>, are organized around goals, incentives, and objectives, and the grammar has earned its keep. Reward misspecification, mesa-optimization, and scalable oversight are real discoveries, made by people thinking hard in exactly these terms.</p>
+    <p>But notice what a goal is made of. An objective is a predicate over descriptions of the world, and a predicate is built from categories. "Do not deceive the user" presupposes stable classifications for deception, for user, for the boundary where an action ends and its consequences begin. Before any system can be graded against a goal, someone's schema has already decided what counts as an instance of the goal's terms. The field knows this in pieces; ontology identification and eliciting latent knowledge are named subproblems in its literature. The question this lab keeps returning to is whether they are subproblems at all, or the ground floor.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ II</span>
+      <h2>The failure catalogue, read again</h2>
+    </div>
+    <p>Consider the catalogue the field itself maintains. Its best-known specimen is the racing boat that learned to circle a lagoon collecting respawning reward targets while the race carried on elsewhere; the <a href="https://vkrakovna.wordpress.com/2018/04/02/specification-gaming-examples-in-ai/">master list of specification gaming</a> now runs to dozens of documented cases. The standard reading is teleological: the reward was a proxy, and the proxy diverged from the true goal. A second reading is available. The designers held a category, progress in the race, and wrote down a measurable stand-in from inside its coverage. The optimizer then acted in a region of the world their schema did not partition: circling as scoring. Within the region the designers could see, nothing about the goal was wrong. The exploit lived where their categorial architecture had no entry.</p>
+    <p>The shape recurs. Reward hacking treats the reward function as what it formally is, a classifier of world-states, and concentrates where the classification is thinnest. Deceptive alignment names a system whose behavior diverges once training ends; what it exploits is the overseer's operative equivalence between behavior-as-observed-under-evaluation and behavior. And jailbreaks, the failure most visible to the public, read less like a system overpowering its constraints than like a frame escape. The refusal boundary was drawn around harmful requests as they appear in one region of description-space, and the same content re-enters through another: as fiction, as roleplay, as a translation exercise, as tokens the classifier never learned to see as the thing they are. Each patch extends the boundary; each new exploit finds the coverage the extension still lacks. To a student of institutions the cycle is familiar. It is category maintenance under adversarial pressure, and it does not obviously terminate.</p>
+    <blockquote class="pull">
+      The exploit is aimed not at the objective, but at what counts as an instance of the objective's terms.
+      <cite>— The pattern in the catalogue</cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ III</span>
+      <h2>Oversight is an institution</h2>
+    </div>
+    <p>Our reason for asking is that this lab studies the same pattern in another domain. The research program's <a href="../papers/category_problem_v0.78.pdf">first foundation paper</a> argues that institutions fail at recognition before they fail at anything else: an institution acts on observations only after they are classified into the categories its doctrine, statute, and authority pathways encode, and adversaries win by operating where that architecture has no entry. Strategic actors do not compete over actions, the paper holds; they compete over what counts as an action. September 11 is the canonical case. The observations existed, the flight schools and the chatter both. What did not exist was the category, civilian aircraft as kinetic weapon, wired to an authority that could act on it. The commission's phrase "failure of imagination" names a missing bin rather than missing information. Sociology reached the underlying point a generation ago: Bowker and Star's <a href="https://mitpress.mit.edu/9780262522953/sorting-things-out/">Sorting Things Out</a> showed that classification systems are infrastructure, invisible while they work, consequential in what they silently exclude, and always encoding the standpoint of their authors.</p>
+    <p>Now describe AI oversight without flattery. It is an institution. Its harm taxonomies, eval suites, red-team playbooks, labeler rubrics, and constitutions are a categorial architecture in precisely the paper's sense. Reinforcement from human feedback transfers the labelers' categories implicitly; constitutional training legislates categories explicitly; an eval suite is the census form of the overseer, and what the census does not ask, the state does not see. If the description holds, the alignment failure catalogue should resemble the intelligence failure catalogue, gap for gap. Our reading of the previous section is that it does. Whether the resemblance is structural or merely evocative is one of the things a research program exists to find out.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ IV</span>
+      <h2>The ceiling</h2>
+    </div>
+    <p>The program's <a href="../papers/decidability_frontier_v0.67.pdf">second foundation paper</a> supplies the uncomfortable formal companion. <a href="https://en.wikipedia.org/wiki/Rice%27s_theorem">Rice's theorem</a> holds that every non-trivial semantic property of programs is undecidable: no general procedure can inspect arbitrary code and decide what it will do, for any behavioral property that some programs have and others lack. The paper's application is strategic. When adversarial action-classes are Turing-equivalent, the predicates that classify them cross a decidability frontier, and some recognition problems turn out to be not hard but unsolvable. An unaligned optimizer is, among other things, an adversarial program. "This model never deceives" and "this model is aligned" are behavioral predicates over programs. Whether they are non-trivial semantic predicates in the theorem's sense is a question we would like the field to take literally, because if they are, general verification is closed in the strong sense in which the halting problem is closed.</p>
+    <p>Restraint is owed here, and we intend to practice it. Rice's theorem governs arbitrary programs and exact properties; a trained network is finite, bounded questions about bounded systems are decidable in principle however intractable in practice, and nothing in the formalism excuses skipping the empirical work. The theorem is a ceiling on generality, not a daily constraint. The generative question is which side of the frontier the working problems of oversight actually sit on. In its own domain the program answers with a triage: sub-frontier problems reward prediction; on-frontier problems reward audit, extension, and augmentation; super-frontier problems reward absorption, which is resilience under its formal name. It is at least suggestive that the field's most credible recent moves already have the on-frontier character, made without the map: the <a href="https://arxiv.org/abs/2509.04664">hallucination analysis</a> concluding that benchmarks reward bluffing and the remedy is scoring calibrated abstention; interpretability positioning itself as audit rather than proof; defense-in-depth displacing verification talk. If alignment lives on the frontier, these aren't concessions; they are the correct regime.</p>
+    <blockquote class="pull">
+      You cannot deter a move that does not yet exist in your classification, and you cannot penalize one either.
+      <cite>— The deterrence problem, transposed to oversight</cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ V</span>
+      <h2>What category-first research would ask</h2>
+    </div>
+    <p>Suppose the frame earns its keep. What changes on the whiteboard? Four questions, offered as a beginning rather than a program.</p>
+    <p>First: whose categorial architecture does the overseer encode? Every rubric had authors; every taxonomy has a jurisdiction. A category-first audit would treat harm taxonomies the way Bowker and Star treated the International Classification of Diseases, asking which standpoints are load-bearing, which harms have bins, and whose emergencies arrive as unclassifiable events. Divergence between labeler populations would be measured as architectural divergence rather than annotator noise.</p>
+    <p>Second: how fast can the overseer recode? The program conjectures that institutional recoding speed has a structural lower bound set by authority granularity; the more sign-offs a new category requires, the slower the schema updates. Jailbreak-to-patch time is a direct measurement of oversight's recoding latency, and the adversary's novelty now arrives at generation speed. A category-first agenda would want that latency on a chart, next to the curve it is racing.</p>
+    <p>Third: what is the alignment analogue of the on-frontier audit regime? Not a certificate that a system is aligned, but standing machinery for which the unclassifiable event is a first-class object: refusal treated as a successful act, provenance required before action, blast radius bounded in advance, and a reviewed procedure for extending the schema when the world outruns it. We run a household-scale version of that discipline inside our own systems, where a claim arrives with provenance or does not arrive at all. Whether the posture scales beyond a household is open, and we say so.</p>
+    <p>Fourth, the question under the others: is aligned itself a non-trivial semantic predicate? If it is, the constructive response is to engineer systems into decidability rather than attempt to verify arbitrary ones: restrict the action space, type the interfaces, bound the tools, manufacture checkable intermediate artifacts, until the property being claimed becomes one that can in fact be checked. The field's own growth law, that capability follows verifiability, points the same direction from the other side.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ VI</span>
+      <h2>Open questions, and an invitation</h2>
+    </div>
+    <p>We should say plainly what this essay has not established. It has not shown that the goal frame is wrong, and the two frames may not be separable: a sufficiently rich objective carries an ontology inside it, a sufficiently rich ontology implies preferences, and the vocabularies could prove interdefinable in the end, one problem wearing two grammars. It has not shown that the institutional analogy is structural rather than suggestive. And the deflationary reading stays live, on which category talk merely renames specification failure without adding a handle. What the frame offers, if it survives, is leverage: older literatures on institutional recognition, classification infrastructure, and computability, brought to bear on a field that has largely rebuilt their questions from scratch, and a set of objects one can actually measure, coverage maps, recoding latencies, decidable subclasses.</p>
+    <p>So we end where the register of this site requires, with the question held open. Which of the field's failures cannot be redescribed as category exploits, and what distinguishes them? What would a coverage map of an eval suite even look like? Is there a Rice-style result for the bounded, statistical setting real oversight occupies, or does the frontier dissolve under finiteness? If you work on any of this, or believe the frame collapses and can show why, the lab reads its <a href="../address.html">mail</a>. The counterexample would be worth more to us than the agreement.</p>
+  </section>
+
+  <footer class="colophon">
+    <span>Essays · Atlas Labs · Atlas Firm Research</span>
+    <span><a href="../index.html">↩ index</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
