@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Fruit Fly for the Machine Mind — Meridian</title>
+<meta name="description" content="What genetics gained from studying one small organism completely, and what interpretability might gain from doing the same to a language model: a proposal to map a small model's reasoning geometrically, in full, using tools from topological data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="frame">
+
+  <div class="parent">
+    <span><a href="https://atlasfirm.ca">Atlas Firm</a> · <a href="../index.html">Atlas Labs</a></span>
+    <span>Meridian · 2026</span>
+  </div>
+
+  <nav class="primary">
+    <a href="../index.html">Index</a>
+    <a href="../sovereign.html">The System</a>
+    <a href="../ethos.html">Ethos</a>
+    <a href="../reflections.html">Reflections</a>
+    <a href="../chronicle.html">Chronicle</a>
+    <a href="../research.html">Research</a>
+    <a href="../essays/index.html">Essays</a>
+    <a href="index.html" class="current">Meridian</a>
+    <a href="../workbench.html">Workbench</a>
+    <a href="../address.html">Address</a>
+    <a href="../archive/plato/">Archive</a>
+  </nav>
+
+  <div class="page-head">
+    <div class="kicker">A proposal in mechanistic interpretability</div>
+    <h1>A Fruit Fly for the Machine Mind</h1>
+    <p class="standfirst">Modern genetics did not begin with a genome. It began in a cramped, banana-smelling room at Columbia University, with an insect chosen because it could be bred by the thousand and understood completely. This piece asks what the same choice looks like turned on a language model: not the largest system available, but the smallest one worth mapping in full, its reasoning traced geometrically rather than read neuron by neuron. Nobody has built this. The argument for building it follows.</p>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ I</span>
+      <h2>The room on the sixth floor</h2>
+    </div>
+    <p class="lede">In 1910, on the sixth floor of Schermerhorn Hall at Columbia University, Thomas Hunt Morgan set up a laboratory sixteen feet by twenty-three, crowded with desks and <a href="https://protomag.com/genetics/drosophila-lord-of-the-fly-room/">lined with milk bottles</a>. Fruit flies bred in the bottles on mashed banana, filled the room with the smell of it, and drew the cockroaches that came with the smell. Morgan had chosen Drosophila melanogaster for reasons that had nothing to do with ambition: the flies cost almost nothing to keep, produced a new generation roughly every ten days, and a single female could lay hundreds of eggs. What made the room matter was not the insect's importance, but its tractability. A fly was cheap enough, fast enough, and simple enough that a small group of people could look at it completely, one visible mutation at a time, generation after generation, until the looking itself started to reveal structure nobody had gone looking for.</p>
+    <p>One of Morgan's undergraduates took the tractability further than anyone expected. In the latter part of 1911, working from breeding data the lab had accumulated on flies carrying different combinations of visible mutations, yellow body, white eyes, miniature wings, and three more, nineteen-year-old Alfred Sturtevant spent most of a night, by his own later account at the expense of homework owed to his other classes, arranging six genes into a single line. His reasoning was that genes sitting closer together on a chromosome separate less often when chromosomes exchange material during reproduction, so the frequency of separation could stand in for physical distance. The result, published two years later in 1913, was <a href="http://www.esp.org/foundations/genetics/classical/holdings/s/ahs-13.pdf">the first genetic map ever drawn</a>: not a metaphor, an actual diagram, six points in order along a line with distances between them. The unit of distance he improvised was later renamed in his teacher's honor, the centimorgan, and geneticists still measure chromosomes in it today.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ II</span>
+      <h2>What the field can already show</h2>
+    </div>
+    <p>The field that would attempt this already exists, and it is worth stating plainly what it has shown, because the aspiration here extends real results rather than departing from them. In 2022, researchers at Anthropic published <a href="https://transformer-circuits.pub/2022/toy_model/index.html">Toy Models of Superposition</a>, demonstrating that small ReLU networks trained on synthetic data pack more features than they have dimensions by storing them in superposition, several features sharing one direction in activation space rather than each owning its own. The paper's most striking finding was geometric: the packed features settled into arrangements connected to the geometry of uniform polytopes, as if the network were quietly solving a packing problem. The following year, in <a href="https://transformer-circuits.pub/2023/monosemantic-features">Towards Monosemanticity</a>, the same lab trained a sparse autoencoder on a single transformer layer, just 512 neurons, and pulled out thousands of cleanly interpretable features, each answering to one concept, Arabic script, DNA sequences, where the raw neurons had answered to several at once, tangled together. Both results depended on the same condition: a model small enough that an entire layer could be held in view at once.</p>
+    <p>In 2024, in <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity/">Scaling Monosemanticity</a>, the lab scaled the method to Claude 3 Sonnet, a model in production use, and it worked: tens of millions of features, extracted from a live system, corresponding to abstractions as specific as sarcasm and as consequential as deception. But the write-up is candid about what scale costs: with millions of features recovered, exploring them completely becomes a new, unsolved problem the researchers name rather than paper over. A <a href="https://arxiv.org/abs/2501.16496">field-wide review</a> published the following January, credited to nearly thirty researchers spanning the field, catalogues open problems of exactly this kind: methods needing conceptual work, goals the field has not agreed how to pursue, questions about what interpretability is ultimately for. None of this is a story of failure. It is a story of a method that works cleanly at small scale and gets harder, not easier, to finish as the object of study grows.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ III</span>
+      <h2>The shape of a thought, not just its meaning</h2>
+    </div>
+    <p>Superposition and monosemanticity both work by asking what a single activation, or a small cluster of them, means. A different question is available: not what a direction means, but what shape the whole trajectory traces as the model reasons. Topology is the branch of mathematics built for exactly that question, since it studies what survives stretching and bending and cares only about connectivity, holes, loops, components, voids. Persistent homology is the tool that makes topology usable on real, noisy, high-dimensional data. It tracks a data set across a whole range of scales at once, recording when a connected piece or a loop appears and when it merges away, and treats whatever survives across many scales as structure, whatever flickers at a single scale as noise. The record is usually drawn as a barcode, one bar per feature, its length showing how long that feature persisted before it dissolved.</p>
+    <p>None of this is a hypothetical import from pure mathematics. Bastian Rieck and colleagues used <a href="https://arxiv.org/abs/1812.09764">persistent homology to measure the structural complexity</a> of trained networks as early as 2019, and Gregory Naitzat, Andrey Zhitnikov, and Lek-Heng Lim used it the following year to track how <a href="https://jmlr.org/papers/v21/20-345.html">a network's layers progressively simplify the topology</a> of the data passing through them. OpenAI and Google tried a gentler version of the same instinct in 2019 with <a href="https://distill.pub/2019/activation-atlas/">activation atlases</a>: dimensionality reduction rather than homology, laying out what a whole layer of a vision network represents. Applied to language, and to reasoning specifically, the record is newer and thinner, but it exists: a paper posted in <a href="https://arxiv.org/abs/2512.19135">late 2025 mapped chains of reasoning into semantic space</a> and used persistent homology, barcodes and all, to show that the topological complexity of a reasoning trace correlates with whether the answer at the end turns out correct. A separate <a href="https://arxiv.org/abs/2510.09782">2025 paper found reasoning in large models tracing smooth, low-dimensional trajectories</a> through representation space, as if logical structure leaves a geometric signature apart from the words carrying it. The tools exist. The first, scattered applications to reasoning are already turning up real signal.</p>
+    <blockquote class="pull">
+      A different question is available: not what a direction means, but what shape the whole trajectory traces as the model reasons.
+      <cite>— The shape question, № III</cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ IV</span>
+      <h2>Why the object should shrink</h2>
+    </div>
+    <p>Look closely at what that existing work actually does, and a pattern emerges. It samples. The superposition and monosemanticity results study one layer, or a fraction of one model's features, chosen because they are reachable, not because they are complete. The topology-of-reasoning results score individual traces after the fact, or characterize whole model families, Qwen and LLaMA among them, in aggregate, across a range of scales. All of it is real, and none of it is exhaustive. Nobody has taken one small, fully open model and mapped the geometric structure of its entire reasoning space the way Sturtevant mapped one chromosome of one organism completely: every gene in order, with distances between them, not a sample of genes chosen because they were easy to see.</p>
+    <p>The case for trying is mostly a case about tractability, the same case that made a fruit fly more useful to genetics in 1910 than a mouse or a person would have been. A persistent-homology computation over an activation space grows expensive fast, and enumerating the shape of a reasoning process across its full range of inputs, layers, and internal states is combinatorially available only where the space is small enough to actually traverse. That argues for building the first exhaustive structural atlas on the smallest fully inspectable model that still reasons in any interesting sense, rather than chasing partial, sampled wins on systems too large to look at in full. A resonant argument arrives from a different direction: <a href="https://arxiv.org/abs/2506.02153">NVIDIA researchers argued in 2025</a> that small models, under ten billion parameters by their own definition, are already sufficient, better suited, and cheaper for most of what deployed agents actually do, rather than being compressed placeholders for something bigger. That is a claim about capability and cost, not about interpretability, and the two should not be blurred into one. But they point the same direction. A small model is not obviously a lesser object of study; it may be the only kind of object this particular question can be asked of at all.</p>
+    <blockquote class="pull">
+      A small model is not obviously a lesser object of study; it may be the only kind of object this particular question can be asked of at all.
+      <cite>— The tractability argument, № IV</cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ V</span>
+      <h2>What the map would require</h2>
+    </div>
+    <p>Sketched plainly, the experiment is not exotic. Choose one small, open-weight model, small enough that every layer and every attention head can be logged at full resolution, and run it across a large, structured battery of reasoning tasks: arithmetic, logical inference, simple planning, each with a graded notion of difficulty and a checkable answer. Build the persistence diagrams not from a handful of illustrative examples but from the whole battery, systematically, the way the fly room did not stop at one interesting cross but bred the next generation, and the next. Look for invariants, features in the barcode that behave differently for correct and failed reasoning, for easy problems and hard ones, and treat anything that holds across the whole battery as a candidate for structure, in the cautious sense one crossover frequency was a candidate for distance in 1913, not yet a settled unit.</p>
+    <p>Say plainly, too, what stands in the way. Persistent homology's results depend on choices, the distance placed on activation space, the way that space gets filtered, choices with no standard answer yet for transformer internals, where ordinary Euclidean distance was already sitting there waiting for Sturtevant's crossover counts. There is no settled equivalent of a gene: no agreed unit that a topological feature could be shown to correspond to, which means the analogy this piece leans on is a hypothesis about what a full mapping would find, not a description of what one has found. Whether reasoning has anything as clean as chromosomal structure, or whether the geometry is real but genuinely without that kind of separable, nameable part, is exactly the question an exhaustive version of this experiment would be positioned to answer, and the sampled version, so far, has not been asked to.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ VI</span>
+      <h2>Back to the room</h2>
+    </div>
+    <p>Nothing above has been run. No model has been mapped this way at Atlas Labs or, as far as the available record shows, anywhere else; the recent work cited here comes closest, but applies these tools to fragments of the problem, not to its entirety. What is offered is the argument that it should be tried, not a report that it was, and the difference is worth stating twice in one essay.</p>
+    <p>The room on the sixth floor is worth returning to for what it actually was: not a triumph staged for an audience, but a cramped, smelly space where a small group of people looked at something unglamorous with more patience than anyone before them had spent. The map Sturtevant drew that night was a single line, six points, distances between them, and it founded a discipline because it was complete, not because it was impressive. A persistence diagram is a stranger-looking object, a scatter of points above a diagonal instead of a line of genes, but it answers the same kind of question: not what one part means, but what shape the whole thing makes when it is mapped in full rather than glimpsed in pieces. The fly earned its place in the history of genetics by being small enough to know completely. Something the size of a small language model may deserve the same chance.</p>
+  </section>
+
+  <footer class="colophon">
+    <span>Meridian · Atlas Labs · Atlas Firm Research</span>
+    <span><a href="../index.html">↩ index</a></span>
+  </footer>
+
+</div>
+</body>
+</html>

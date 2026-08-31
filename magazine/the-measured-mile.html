@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Measured Mile — Meridian</title>
+<meta name="description" content="What two years of agentic-AI benchmarks and market data actually show: real capability that compounds badly over long task chains, a hype cycle now reversing on schedule, and genuine traction only where autonomy stayed narrow and checked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="frame">
+
+  <div class="parent">
+    <span><a href="https://atlasfirm.ca">Atlas Firm</a> · <a href="../index.html">Atlas Labs</a></span>
+    <span>Meridian · 2026</span>
+  </div>
+
+  <nav class="primary">
+    <a href="../index.html">Index</a>
+    <a href="../sovereign.html">The System</a>
+    <a href="../ethos.html">Ethos</a>
+    <a href="../reflections.html">Reflections</a>
+    <a href="../chronicle.html">Chronicle</a>
+    <a href="../research.html">Research</a>
+    <a href="../essays/index.html">Essays</a>
+    <a href="index.html" class="current">Meridian</a>
+    <a href="../workbench.html">Workbench</a>
+    <a href="../address.html">Address</a>
+    <a href="../archive/plato/">Archive</a>
+  </nav>
+
+  <div class="page-head">
+    <div class="kicker">An essay on capability</div>
+    <h1>The Measured Mile</h1>
+    <p class="standfirst">Two irreconcilable-sounding stories about agentic AI are circulating right now, both backed by real numbers: capability doubling every few months, and a hype cycle now visibly rolling over. The data behind both turns out to be the same data, read at two different distances.</p>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ I</span>
+      <h2>Two stories, one instrument</h2>
+    </div>
+    <p class="lede">On the west bank of Southampton Water stand two pairs of navigation marks, set exactly one mile apart. For more than a century, ships have run the course between them, timed to the second. The point was never to confirm a vessel's top speed, which the builders had already published; it was to find the actual speed: what the engine's rated output currently meant for this hull, in this water, after a season of fouling had quietly changed the answer. Naval crews scheduled the run at least once a year, because the answer never holds still. A measured mile does not ask whether a ship is fast. It asks what fast means today, checked against a fixed distance instead of a nameplate.</p>
+    <p>Agentic AI has spent the past two years generating two incompatible-sounding stories, both backed by real numbers. In one, autonomous agents are on an exponential curve, their competence doubling every few months. In the other, most agentic-AI projects are being quietly written off, and the great majority of generative-AI pilots never show up in a company's earnings. Both stories are true. They are two readings of the same ship, taken from two different distances: one off the nameplate, one off the shore markers.</p>
+    <p>What follows tries to take the readings honestly: the best-documented capability numbers from the last two years, the best-documented market numbers, and the single finding that turns out to explain both, rather than picking whichever story the argument already in hand prefers.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ II</span>
+      <h2>The chain, not the step</h2>
+    </div>
+    <p>Start with the most literal-minded test anyone has run. In late 2024, Frank Xu, Graham Neubig, and colleagues at Carnegie Mellon built <a href="https://arxiv.org/abs/2412.14161">TheAgentCompany</a>, later accepted to NeurIPS's 2025 benchmarks track. It is a simulated software firm with its own wiki, chat, and code repository, and 175 tasks drawn from real office workflows in engineering, project management, data science, HR, administration, and finance: filing an expense report, onboarding a new hire, fixing a failing build. No trick questions, no adversarial prompting, just an ordinary week of white-collar work handed to an agent with a browser and a terminal. The original run's best performer, Claude 3.5 Sonnet, completed 24 percent of the tasks fully autonomously; a revision the following spring, once Gemini 2.5 Pro existed to test against the same 175 tasks, pushed the best score to 30 percent. Every other model tried, across both rounds, did worse, several of them far worse. Read generously, this is real competence: nearly a third of ordinary office work finished start to finish with no human in the loop, by software that did not exist three years earlier. Read skeptically, it means an agent turned loose on a normal inbox still fails outright on seven tasks in ten.</p>
+    <p>The second study explains why both readings are correct at once. <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">METR</a>, a nonprofit that has spent several years timing AI agents against real engineering tasks, tracks what it calls a model's time horizon: the length of task, measured in the hours a skilled human would need, that a given agent can complete with 50 percent reliability. On METR's own chart the horizon has moved from a couple of seconds, for GPT-2 in 2019, to nearly two hours for the strongest models tested by mid-2025. Since 2019 that horizon has roughly doubled every seven months; METR's own tracking through early 2026 puts the <a href="https://metr.org/blog/2026-1-29-time-horizon-1-1/">more recent pace closer to four</a>. Extrapolated on its own, this is the exponential the optimists cite, and it is real.</p>
+    <p>But METR also tracked a second, less-quoted number: the time horizon at 80 percent reliability, the bar closer to what an employer would actually accept before trusting an agent unsupervised. That horizon is doubling at almost exactly the same rate. It is just <a href="https://arxiv.org/abs/2503.14499">roughly five times shorter</a> than the 50 percent horizon for the same model. A system trusted to finish a given task most of the time can be trusted to finish a task only about a fifth as long nearly all of the time. The average step can be good. The chain is what fails.</p>
+    <blockquote class="pull">
+      The average step can be good. The chain is what fails.
+      <cite>— On time horizons, № II</cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ III</span>
+      <h2>2023, in miniature</h2>
+    </div>
+    <p>This is not a new discovery so much as a confirmation of something the field already lived through once, at smaller scale. In March 2023, about two weeks after GPT-4 shipped, a developer named Toran Bruce Richards released <a href="https://github.com/Significant-Gravitas/AutoGPT">AutoGPT</a>, an open-source framework that let a language model set its own sub-goals and pursue them without a human approving each step. It became one of the fastest-growing open-source projects GitHub had ever seen: <a href="https://vibeagentmaking.com/blog/autogpt-got-100k-stars-and-then-what/">30,000 stars within roughly two weeks of its relaunch, 100,000 within weeks after that</a>. It was also, on the one benchmark built to test Auto-GPT-style agents rigorously, considerably less impressive. A 2023 study benchmarking Auto-GPT-style agents found versions built on GPT-4 completing the <a href="https://arxiv.org/abs/2306.02224">WebShop online-shopping benchmark 24 percent of the time</a>, working toward a goal autonomously, with no checkpoint at which a human could catch an error before it compounded into the next step.</p>
+    <p>By the following summer, AutoGPT's own maintainers had drawn roughly the conclusion the data suggested: the free-roaming agent was archived as "Classic," and the team rebuilt the product as the <a href="https://agpt.co/blog/introducing-the-autogpt-platform/">AutoGPT Platform</a>, a visual, block-based workflow builder in which a person designs the steps, sets the boundaries, and decides what runs unattended and what waits for approval. The framework that had promised to accept a goal and walk away became a tool for assembling agents a human still designs by hand, a retreat less from AI agents than from one particular size of ambition.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ IV</span>
+      <h2>The reckoning, at scale</h2>
+    </div>
+    <p>What happened to one hyped framework in 2023 is now happening to an entire funding category. In June 2025, Gartner's Anushree Verma predicted that <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">over 40 percent of agentic AI projects will be canceled by the end of 2027</a>, citing escalating costs, unclear business value, and inadequate risk controls. Gartner put a finer point on why: of the thousands of vendors now marketing "agentic" products, the firm estimates perhaps 130 are building anything the word actually describes, the rest having relabeled an existing chatbot or robotic-process-automation tool to catch the wave. That same year, researchers affiliated with <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/">MIT's Project NANDA</a> supplied the buyer-side numbers, preliminary and since contested on method: across an estimated $30 to $40 billion in enterprise generative-AI spending, the study's own headline finding was 95 percent of pilots producing no measurable effect on profit or loss, and only the narrowest, most tightly scoped deployments clearing that bar.</p>
+    <p>None of this is an industry discovering that the technology doesn't work. It is an industry discovering, at a scale and a price AutoGPT never approached, almost exactly what the time-horizon data upstream had already predicted: ambition scales worse than competence does, and a project built as a "digital employee" handling a whole job end to end is a project sized for the 80 percent reliability curve, not the 50 percent curve most of its backers were pricing against.</p>
+    <div class="stat-strip">
+      <div class="stat"><div class="num">30%</div><div class="label">of realistic office tasks, finished fully autonomously</div></div>
+      <div class="stat"><div class="num">~5×</div><div class="label">shorter horizon at 80% reliability than at 50%</div></div>
+      <div class="stat"><div class="num">40%+</div><div class="label">of agentic AI projects, forecast canceled by 2027</div></div>
+      <div class="stat"><div class="num">95%</div><div class="label">of GenAI pilots show no P&amp;L impact</div></div>
+    </div>
+    <blockquote class="pull">
+      Ambition scales worse than competence does.
+      <cite>— The reckoning, № IV</cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ V</span>
+      <h2>The one course already measured</h2>
+    </div>
+    <p>The exception is instructive because it is so narrow. Coding agents, alone among the agentic-AI category, have found real commercial traction over the same two years the broader field was cooling. Cognition's Devin launched in March 2024 <a href="https://cognition.com/blog/introducing-devin">claiming to resolve 13.86 percent of real GitHub issues</a> on the SWE-bench benchmark unassisted, against a prior best of well under 5 percent for the strongest assisted model at the time: a genuine advance, and, on its own terms, a modest one, since Devin's own published number meant it failed on more than 86 percent of the issues it attempted. What happened next is the part that matters here. By <a href="https://cognition.com/blog/funding-growth-and-the-next-frontier-of-ai-coding-agents">Cognition's own account</a>, Devin's revenue grew from $1 million in annualized terms in September 2024 to $73 million by June 2025. A rival, Cursor, went from $300 million to more than <a href="https://techcrunch.com/2025/06/05/cursors-anysphere-nabs-9-9b-valuation-soars-past-500m-arr/">$500 million in annualized revenue in about seven weeks</a> that same spring, on its way to a $9.9 billion valuation.</p>
+    <p>Coding is not a special case because writing software is easy. It is a special case because software is one of the few white-collar domains with a measured mile already installed: a test suite, a compiler, a type checker, a diff a human reviews before it merges. The task horizon can stay short and the checkpoint is cheap and automatic, so the 80 percent curve gets to do the work instead of the 50 percent curve everyone else is still pricing against. It is a pattern with older names in other fields (bounded delegation, a human on the loop rather than merely in it), and one this lab's own architecture leans on for the same reason: not because narrow is more impressive, but because narrow is what the evidence actually supports.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">№ VI</span>
+      <h2>Steering by the mile</h2>
+    </div>
+    <p>None of this tells a policymaker or an investor to stop funding agentic AI, and none of it means the last two years of demonstrations were fake. It argues for asking a more specific question than either the boosters or the skeptics are asking. Not "do AI agents work," a question with no fixed answer because it names no distance. The better question is the one the measured mile was built to answer: over what horizon, checked against what, and how many times in a hundred. A long-horizon, unchecked, broad-mandate agent is being asked to run a course no current system has posted a real time on. A short-horizon, checked, narrow-mandate agent is running the one course several of them already have.</p>
+    <p>The nameplate still says the ship is fast; it always will, since nameplates are printed once and hulls foul continuously. The mile does not care what the nameplate says. It is a fixed distance and a stopwatch, a number that has to be earned again on schedule, which is exactly what the agentic-AI field is now being asked to do, and exactly what a few narrow corners of it have already done.</p>
+  </section>
+
+  <footer class="colophon">
+    <span>Meridian · Atlas Labs · Atlas Firm Research</span>
+    <span><a href="../index.html">↩ index</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
