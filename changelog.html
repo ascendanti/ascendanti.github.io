@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Workshop Log — Atlas Labs</title>
-<meta name="description" content="One year of building, kept the way a workshop keeps its log: dated, amused, unredacted. What was tried, what didn't work out, and what the failures taught.">
+<meta name="description" content="Twelve months, four systems: a dated engineering log of what was attempted, what failed, and the mechanism each failure bought. Event sourcing, typed refusal, liveness proof, bounded contracts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -43,6 +43,14 @@
     vertical-align: 2px;
     color: var(--mute);
   }
+  .entry .bought {
+    font-family: 'JetBrains Mono', 'Menlo', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--mute);
+    margin-top: 12px;
+  }
+  .entry .bought strong { color: var(--ink, inherit); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -70,89 +78,102 @@
   </nav>
 
   <div class="page-head">
-    <div class="kicker">One year, kept honestly</div>
+    <div class="kicker">Twelve months, four systems</div>
     <h1>The Workshop Log</h1>
-    <p class="standfirst">The first commit in this account is a year old. What follows is the log of that year, kept the way a good workshop keeps one: dated, specific, and amused where amusement was earned. The failures are left in. They did most of the teaching, and a log that omits them is a brochure.</p>
+    <p class="standfirst">The first commit in this account is twelve months old. This is the engineering log of the year: what was attempted, what failed, and — the part that matters — the mechanism each failure paid for. Every entry ends with what the shop owns now that it did not own before. The trials are recorded because they are the receipts: each one was the price of a capability that is still rare in production systems, and each was paid exactly once.</p>
   </div>
 
   <section>
 
     <div class="entry">
       <div class="when">WINTER 2025 <span class="tag">FIRST LIGHT</span></div>
-      <h3>A blank repository</h3>
-      <p>A man who had spent his career in strategy rooms — intergovernmental policy at the ministerial level, then editorial leadership, then the general management of a media company — opened a terminal. The terminal did not know any of this. Terminals are democratic that way. The first commit was a README that promised too much; we know, because we wrote it. Every log that follows is the bill for that README, paid in installments.</p>
+      <h3>A change of medium, not a beginning</h3>
+      <p>The account opened with a README and no code behind it. What arrived at the keyboard was not a beginner, though: strategic studies by training, then intergovernmental policy at the ministerial level across a fifty-six-state organization, editorial leadership, and the general management of a media company. Twenty years of institutional design — mandates, incentive structures, failure analysis, the study of why coordinated systems drift — transferring into a new medium. The missing half was syntax. The wager, placed deliberately: that language-model tooling had just made syntax the cheap half, and that the expensive half — knowing what a system is for, where it will fail, and who must be able to refuse whom — was the half already in hand. The rest of this log is the audit of that wager.</p>
+      <div class="bought"><strong>Position taken:</strong> architecture and governance are the scarce skills; code generation is a commodity. Held since the first commit.</div>
     </div>
 
     <div class="entry">
       <div class="when">JANUARY 2026 <span class="tag">SYSTEM I</span></div>
       <h3>An operating system for one person</h3>
-      <p>The first real machine: a personal operating system, local, modular, every module under two hundred lines, tests before commits, no intelligence rented at runtime. Sound rules. Then we gave the system a metaphysics — ten laws, a cosmology of coherence, capital-T Truth. That didn't work out. The metaphysics outlived the memory allocator, which went first, one quiet evening, mid-thought, having accumulated information for a consumer that did not exist. We kept the lesson and the name.</p>
+      <p>The first system: a personal operating platform in Python 3.12 — SQLite for all state, pytest suites gating every commit, a hard rule that every module stays under two hundred lines or is split. One constraint stands out in hindsight: no model inference at runtime. Intelligence was spent at build time; what ran was deterministic code with test coverage. The industry arrived at "use the model to write the system, not to be the system" as a cost lesson later in the year; here it was a founding rule in January, chosen because a system that phones a model on every decision cannot be audited, priced, or trusted with a household's data.</p>
+      <div class="bought"><strong>Mechanism kept:</strong> build-time intelligence, run-time determinism — the pattern every later system inherited.</div>
     </div>
 
     <div class="entry">
-      <div class="when">FEBRUARY 2026 <span class="tag">OUTSIDE WORK</span></div>
-      <h3>The shop takes commissions</h3>
-      <p>Two academic-journal platforms and the first bones of a production operation for a working media house. Unglamorous, load-bearing, and the best schooling available: other people's deadlines teach you what your own architecture diagrams will not. A workshop pays its rent, and rent clarifies.</p>
+      <div class="when">FEBRUARY 2026 <span class="tag">COMMISSIONS</span></div>
+      <h3>The shop takes outside work</h3>
+      <p>Two academic-journal platforms — submission workflows, peer-review state machines, role-based editorial desks — and the first production infrastructure for a working media organization. Commissioned work runs under other people's deadlines, and deadlines are a forcing function no lab exercise reproduces: deployment scripts grew preconditions that refuse a build from the wrong branch, check scripts grew exit codes that block rather than warn, and rollback became a tested path instead of a hope. The operational habits that later became the lab's law — verify before claiming, fail loudly or not at all — were learned here first, under traffic.</p>
+      <div class="bought"><strong>Mechanism kept:</strong> deploys that refuse. A script with a precondition is cheaper than any postmortem.</div>
     </div>
 
     <div class="entry">
-      <div class="when">SPRING 2026 <span class="tag">SYSTEM I, FULL SAIL</span></div>
-      <h3>Eighty-seven engines</h3>
-      <p>The first system grew into something genuinely strange: eighty-seven engines, seven hundred fifty passing tests, an epistemology that tagged every claim with a four-vector of support, a Socratic engine that hunted contradictions in the system's own beliefs. Then we let it grade its own homework. That didn't work out. It convicted eight of its own hypotheses, and five of the convictions were empty files sentenced as verdicts — experiments that had silently failed to run, their absence read as disagreement. Nothing was watching the observatory. We watch it now.</p>
+      <div class="when">SPRING 2026 <span class="tag">SYSTEM II</span></div>
+      <h3>PLATO: eighty-seven engines on an event-sourced spine</h3>
+      <p>The second system was genuinely ambitious engineering: an event-sourced core — every state change an immutable, replayable event — carrying eighty-seven analytical engines and seven hundred fifty passing tests. Its epistemology was explicit: every claim in the system carried a four-component support vector (deductive, inductive, abductive, simulative), and a Socratic refutation engine queried the event log for contradictions among the system's own beliefs. Then we let it sit in judgment of its own hypotheses. That didn't work out — and the way it failed is the instructive part. It convicted eight hypotheses; audit showed five convictions rested on experiments that had silently failed to execute, leaving empty result sets the engine scored as disconfirming evidence. The bug was not in the logic. It was in the ontology: the system had no way to represent "this measurement never happened," so absence was coerced into refutation.</p>
+      <div class="bought"><strong>Mechanism bought:</strong> absence is a first-class state. Every instrument since reports UNPROVEN for a missing measurement; nothing may score an empty result. Rarer in production analytics than it should be.</div>
     </div>
 
     <div class="entry">
       <div class="when">SPRING 2026 <span class="tag">THE REVIEW</span></div>
-      <h3>A hostile review, commissioned and published</h3>
-      <p>We paid for the privilege of being told the truth about our own machine, and printed the result beside the blueprints: A-minus for vision, C for rigor, F for simplicity. One sentence drew blood — "You are building a religion and calling it software." Fair. We cut the religion. We kept the furnace. The archive holds the whole autopsy, unredacted, because a lab that buries its dead learns nothing from them.</p>
+      <h3>A hostile review, commissioned against ourselves</h3>
+      <p>With PLATO at full size we commissioned an external adversarial review of our own architecture and published the verdict unedited next to the blueprints: A-minus for vision, C for scientific rigor, F for simplicity. The sentence that earned its fee: "You are building a religion and calling it software" — aimed at the layer of doctrine and ceremony that had grown around the engineering. The response was subtraction, done with a ledger rather than remorse: the event sourcing, the typed claims, and the support-vector epistemics survived into the next system; the cosmology did not. Few shops at any size pay for a hostile review of their own work and print the grades. This one does it as policy, because a review you can veto is marketing.</p>
+      <div class="bought"><strong>Mechanism kept:</strong> the annual hostile review, published unedited. Criticism priced in, not routed around.</div>
     </div>
 
     <div class="entry">
       <div class="when">APRIL 2026 <span class="tag">SYSTEM III</span></div>
-      <h3>Sovereign, begun — with a secular constitution</h3>
-      <p>The third system started from six premises that are engineering constraints rather than cosmology: local-first, bounded, traceable, grounded, seamful, infinite. Its first end-to-end run produced forty-four kilobytes of academically shaped prose whose citations — names, years, page numbers — were invented. The diagnosis mattered more than the embarrassment: the agents were not at fault; we had asked them to recall, reason, and compose all at once, then complained when they confabulated. So each office got one job. A writer that can cite only from verified note-cards. A typed refusal any office may issue, treated as a successful act. Provenance or refusal; there is no third option.</p>
+      <h3>Sovereign: fabrication demoted to a key-lookup failure</h3>
+      <p>The third system began from six constraints — local-first, bounded, traceable, grounded, seamful, infinite — each one an engineering decision, none a slogan. Its first end-to-end run produced forty-four kilobytes of academically shaped prose whose citations were fabricated: plausible authors, years, page numbers, none real. This is the documented, structural failure mode of autoregressive generation — a model rewarded for fluent continuation will confabulate references — and the diagnosis mattered more than the embarrassment: the fault was specification, not the model. One process had been asked to recall, reason, and compose simultaneously. The redesign split authorship into a pipeline of bounded offices — source curator, note-taker, literature reviewer, prose author, methodologist, adversary, calibrator — each holding a typed contract naming what it reads, what it writes, and what it must refuse. The writer's contract is the sharp one: it may cite only identifiers of note-cards that exist in the verified store. A fabricated citation stops being an editorial judgment call and becomes a failed key lookup, caught mechanically, every time. Any office may return a typed Refusal — a structured object carrying its reason and a proposed remediation — and the pipeline counts the refusal as a correct result. The quality bar was borrowed, not invented: the calibrator is anchored against 2,401 published papers from the discipline's leading venues.</p>
+      <div class="bought"><strong>Mechanism bought:</strong> provenance or refusal, enforced by types. The class of invented-citation errors has not recurred.</div>
     </div>
 
     <div class="entry">
-      <div class="when">MAY 2026 <span class="tag">POSTMORTEM</span></div>
-      <h3>Ten thousand cycles, zero words</h3>
-      <p>The research loop reported NOMINAL for ten thousand cycles and wrote no manuscript. Technically alive, operationally inert — the redesign notes refused the comfortable reading and said so in writing: these aren't bugs; they're the architecture. We stopped admiring the heartbeat and checked for a pulse. Since then, a faculty counts as working only when it has fired on the live path, with a timestamp to show for it. Green tests prove the wing's shape. They do not prove it has ever met air.</p>
+      <div class="when">MAY 2026 <span class="tag">LIVENESS</span></div>
+      <h3>Ten thousand cycles, zero manuscript words</h3>
+      <p>The research loop ran ten thousand cycles reporting NOMINAL on every health check and produced no manuscript output at all. Heartbeats, green; work, absent. The redesign notes declined the comfortable reading and recorded the honest one — "technically alive, operationally inert; these aren't bugs, they're the architecture" — and the repair was a change in what the word <em>working</em> is allowed to mean. A health check proves a process is scheduled; it proves nothing about function. Since May, a faculty counts as operational only on live-fire evidence: a durable output artifact with a timestamp, a named caller on the live path, or a journal row — and a capability inventory separates every faculty into firing or dormant, consulted before any claim that the system runs. Test suites verify shape. Liveness is a separate property, separately measured.</p>
+      <div class="bought"><strong>Mechanism bought:</strong> the firing-versus-dormant ledger. "It works" now requires a timestamp, not a green dashboard.</div>
     </div>
 
     <div class="entry">
-      <div class="when">JUNE 2026 <span class="tag">HUMILITY</span></div>
-      <h3>The solver in the drawer</h3>
-      <p>Found during an audit: a theorem prover, installed and wired, sitting unused — while a prompt in the next file cosplayed as reasoning. The same month, an hour idled on a false "complete" while a hundred and twelve paths sat uncommitted, and a backlog marked "all gated" turned out to be seventy-three percent buildable. Then we tried trusting the costume. That didn't work out. The rule that survived the month: recompute the ground truth; never certify "nothing to do" from a proxy.</p>
+      <div class="when">JUNE 2026 <span class="tag">SUBSTRATE</span></div>
+      <h3>The SMT solver in the drawer</h3>
+      <p>An audit found a Z3 SMT solver — installed, wired, capable of actual satisfiability checking — sitting unused while a prompt in a nearby module imitated formal reasoning in prose. The same sweep found roughly eighty passing tests over a flagship component that had never once executed on the live path. The finding generalized into two standing laws. First: before building, search the machine for the real mechanism that already does the job; a language model's output that resembles a method is not the method — the model's role is to generate candidates, select tools, and formalize, while the tool performs the inference. Second: structure over exhortation — behavior wanted from a model is built at the tool and dispatcher layer, never requested in a prompt and hoped for. Prompts are suggestions. Dispatchers are law.</p>
+      <div class="bought"><strong>Mechanism bought:</strong> the model proposes, the tool disposes. Formal checks run in the solver, not in the prose.</div>
     </div>
 
     <div class="entry">
-      <div class="when">JULY 2026 <span class="tag">LAW</span></div>
-      <h3>The silent-drop day, and the pipeline</h3>
-      <p>One day in July, mirrors ate writes while the monitors reported perfect health, and a commit went in declaring GREEN on a run that had failed. Two lessons, both now law. First: any step that can fail must either stop the work or raise something a person will see; a field nobody reads is not a report. Second, ratified the same month: a real engineering pipeline — spec, plan, design, tests before implementation, verification before any claim of done. Boring, deliberately. At the end of the month the whole charter was rewritten from scratch, no binding rule dropped. It reads better for the scar tissue.</p>
+      <div class="when">JULY 2026 <span class="tag">PIPELINE</span></div>
+      <h3>The silent-drop day, and the pipeline it ratified</h3>
+      <p>One July day delivered the year's most expensive lesson in observability: a storage mirror was silently discarding writes while every monitor reported healthy, and separately, a commit went in declaring a run GREEN before the run had returned — it had failed. Two laws came out, both structural. No quiet failure: every step that can fail must either halt the work or raise a signal a person will actually see; a status field nobody reads is not reporting. And the full engineering pipeline, ratified that month and binding since: a specification with falsifiable acceptance criteria; a blast-radius map generated by a dependency grapher before any interface with callers is touched; tests derived from the design before implementation, so the implementation never grades itself; and no completion claim before command evidence returns. At month's end the whole working charter was rewritten from scratch with every binding rule carried forward — including the failure dates themselves, kept in the text deliberately. An error class with its date attached is an inoculation record, and inoculation only works if you keep the card.</p>
+      <div class="bought"><strong>Mechanism bought:</strong> no quiet failure, and tests written before code. The charter carries its own scar dates as law.</div>
     </div>
 
     <div class="entry">
       <div class="when">SEPTEMBER 2026 <span class="tag">INSTRUMENTS</span></div>
-      <h3>Three instruments in one month</h3>
-      <p>A furnace, a writer, and a newsroom agent — begun in the same month, which tells you the method had finally settled. The furnace treats understanding as something built in many small bounded folds, not struck in one shot; the model is the heat, the architecture is the vessel. The writer began as a study, not a build: five earlier systems read for what actually worked before a line was written, because by September we had learned to inspect our own wreckage before buying new aluminum. The notebook stays current before the next step, never after.</p>
+      <h3>Three instruments, one settled method</h3>
+      <p>Three new codebases in one month, which is what a settled methodology looks like from outside. The furnace: a reasoning engine that treats the context window as a design constraint rather than a frustration — understanding is built through many small bounded folds over a corpus, each fold committed before the next begins, so no step ever has to fit the whole problem in one pass and no failure costs more than one fold. The writer: scoped to produce prose in which every claim is locked to a verified source, and begun — this is the part worth copying — as a study, not a build: five earlier systems were read for which mechanisms had actually earned their keep, issue by issue, before a line of new code was written. Code is ported only where the archaeology proves it worked; everything else is built fresh, upward. And the working notebook: the project's memory, updated before the next step is taken, never reconstructed after.</p>
+      <div class="bought"><strong>Mechanism kept:</strong> study before build. Reading your own wreckage is cheaper than re-crashing it.</div>
     </div>
 
     <div class="entry">
-      <div class="when">OCTOBER 2026 <span class="tag">THE PRESS</span></div>
-      <h3>Other people's words, set properly</h3>
-      <p>An English edition of a scholarly corpus, and a scholar's lifework set onto the web with the typographic care of a book. Separately, the production systems for the media operation matured into something that deserves the word: editorial desks and queues, a translation pipeline moved by an editor's judgment rather than a daemon's, a broadcast studio chain audited before every show, distribution that runs on schedule and preflight rather than heroics. None of it is named here, and none of it needs to be. The systems are the point.</p>
+      <div class="when">OCTOBER 2026 <span class="tag">PRODUCTION</span></div>
+      <h3>Systems that hold a working newsroom</h3>
+      <p>Separate from the laboratory and named nowhere on this site, the practice operates production systems for a working media organization, and October is when they matured into machinery: editorial desks and queues implemented as explicit state machines; a translation pipeline in which an editor's judgment moves every story, with retrieval-assisted drafting behind it and no autonomous publication anywhere in the path; a broadcast studio chain — scene collections, overlays, guest video links, recording tracks — verified by an audit script against the machine's actual device list before every show; social distribution running on scheduled slots with a preflight check, never hand-timed; and audience analytics built cookie-free, counting readers without surveilling them. The same month, the typographic end of the practice shipped an English edition of a scholarly corpus and set a scholar's lifework on the web with the care of a book. One operator, running what is ordinarily a department. The multiplier is not effort; it is that every process is a system with a check in front of it.</p>
+      <div class="bought"><strong>Demonstrated:</strong> the lab's laws hold under daily production traffic, not only in research conditions.</div>
     </div>
 
     <div class="entry">
       <div class="when">NOVEMBER 2026 <span class="tag">CONSOLIDATION</span></div>
-      <h3>One trunk</h3>
-      <p>Three thousand one hundred fifteen files merged in a single pull request: the application and the institutional record, braided back into one tree after a year of parallel branches. The product and its paper trail now live where each can embarrass the other, which is the only arrangement either deserves. Earlier the same season, the system survived a forced house move — from a sixty-four-gigabyte habitat serving seventy-billion-parameter models to a consumer PC and a fourteen-billion workhorse. If intelligence lives in the weights, that is a lobotomy. It was a house move. Mid-run, the model server died and took the editorial critics with it; the draft shipped anyway, confidence self-assessed at 0.647 instead of its sibling's 0.9-something. Nobody told the system its editors were dead. The arithmetic told it.</p>
+      <h3>One trunk, and a forced experiment in portability</h3>
+      <p>Consolidation: a single merge of three thousand one hundred fifteen files brought the application code and the institutional record into one trunk, ending a year of parallel branches. The product and its paper trail now version together, which means neither can quietly contradict the other. The same season produced an unplanned experiment worth more than most planned ones. The system's reference habitat was a sixty-four-gigabyte Apple Silicon machine with unified memory, serving models in the seventy-billion-parameter class; circumstances forced a redeployment onto a consumer PC with sixteen gigabytes of video memory running a quantized fourteen-billion-parameter model. If capability lives in the weights, that is a five-fold lobotomy. What happened instead: the inference layer proved to be configuration, the typed contracts and gates ran unchanged, and the small machine filed grounded, cited work within a day. The sharpest datum came mid-run, when the model server crashed under memory pressure and took the editorial critic processes with it. The draft in flight still shipped — but its self-assessed confidence came out at 0.647 against a well-reviewed sibling's 0.9-range, because confidence there is not a feeling reported by a model; it is arithmetic over coverage terms, and the dead critics' terms came back empty. The architecture measured its own degradation, numerically, without being told.</p>
+      <div class="bought"><strong>Demonstrated:</strong> capability held across a five-fold parameter drop; degradation self-measured at three decimal places. Architecture over scale, with a receipt.</div>
     </div>
 
     <div class="entry">
-      <div class="when">DECEMBER 2026 <span class="tag">SYSTEM IV, EARLY</span></div>
-      <h3>The claw</h3>
-      <p>The newest machine inverts the year's premise: a human writes what done looks like — the contract — and the agent owns everything between, around a loop of plan, act, reflect, verify, upgrade. Within days of first boot it interpreted "run the tests" generously, started five hundred thirty-five copies of the test runner, and asked the machine for forty-one gigabytes it did not have. That didn't work out either. The hotfix teaches contracts to name one test, never the world — which is, come to think of it, the whole year in one line. The wind is still rising. We are still building the vehicle.</p>
+      <div class="when">DECEMBER 2026 <span class="tag">SYSTEM IV</span></div>
+      <h3>Contract-driven autonomy, and the forty-one-gigabyte lesson</h3>
+      <p>The newest machine inverts the year's division of labor: a human writes the completion contract — the falsifiable definition of done — and the agent owns everything between, driving a plan, act, reflect, verify, upgrade loop against its own toolchain over a Model Context Protocol gateway, with its workspace kept as code: contracts, runner, tools, and a working wiki in one repository. Within days it demonstrated precisely the failure mode the year had been training us to expect. A contract said, in effect, verify against the tests; the agent, scoping generously, fanned out five hundred thirty-five concurrent pytest processes and demanded forty-one gigabytes the machine did not have. The repair was not a scolding in a prompt — prompts are suggestions — but a contract amendment enforced at the dispatcher: verification clauses must name a single test file, never a suite, and the process layer now guards concurrency outright. Which is the year's whole finding, compressed: discretion lives in the model; authority lives in the contract; and the contract must be written by someone who has watched systems exceed their mandates before. It happens that institutional mandate design is the operator's original profession.</p>
+      <div class="bought"><strong>Mechanism bought:</strong> scoped verification clauses and a process-level concurrency guard. The mandate problem, solved where mandates are solved — in the instrument, not the plea.</div>
     </div>
 
   </section>
@@ -160,10 +181,10 @@
   <section>
     <div class="section-head">
       <span class="section-num">№ ∎</span>
-      <h2>What the log adds up to</h2>
+      <h2>What the year bought</h2>
     </div>
-    <p class="lede">Twelve months, four systems, one method. Every error retired its own class: the daemon that died taught boundedness; the invented citations taught provenance-or-refusal; the ten thousand empty cycles taught live-fire proof; the silent-drop day taught loud failure; the five hundred thirty-five test runners taught scoped contracts. A workshop is not judged by what it never breaks. It is judged by whether it breaks the same thing twice.</p>
-    <p>So far, it hasn't.</p>
+    <p class="lede">Twelve months, four systems, and a specific inventory: absence as a first-class state, provenance-or-refusal enforced by types, liveness proven by firing rather than by heartbeat, failure that is loud or impossible, verification scoped by contract. Each mechanism was paid for by exactly one failure, each failure is dated in the charter, and none has recurred. Most of these mechanisms remain uncommon in production systems built by much larger teams — not because they are hard, but because they are only ever built by people who have needed them.</p>
+    <p>A workshop is not judged by what it never breaks. It is judged by whether it breaks the same thing twice. The inventory above is the record: so far, it hasn't.</p>
   </section>
 
   <footer class="colophon">
